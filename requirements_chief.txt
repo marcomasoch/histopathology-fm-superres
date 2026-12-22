@@ -1,0 +1,25 @@
+# Isolated version required by CHIEF/CTransPath
+timm==0.5.4
+
+# Core deep learning & Whole-Slide Imaging
+torch
+torchvision
+openslide-python
+pillow
+scikit-image
+
+# Scientific computing & data handling
+numpy
+pandas
+scipy
+
+# Analysis, spatial stats & visualization
+scikit-learn
+joblib
+POT>=0.9.7,<0.10
+umap-learn
+libpysal
+esda
+matplotlib
+seaborn
+tqdm
