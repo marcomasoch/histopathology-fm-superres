@@ -38,19 +38,18 @@ Whole-Slide Images (WSIs) captured at lower magnifications reduce storage and co
 ```text
 histopathology-fm-superres/
 ├── README.md
-├── requirements.txt                         # Common dependencies (UNI2-h, Phikon-v2, analysis & plots)
-├── requirements_chief.txt                   # Isolated dependencies for CHIEF (timm==0.5.4)
-├── assets/                                  # Final thesis figures exported for the README
+├── requirements.txt                      # Common dependencies (UNI2-h, Phikon-v2, CorPiR, eval)
+├── requirements_chief.txt                # Isolated dependencies for CHIEF/CTransPath
+├── assets/                               # Final thesis figures and diagrams
 │   └── benchmark_overview.png
 └── notebooks/
-    ├── 01_patch_extraction_and_qc.ipynb     # (Optional) HR/LR patch extraction from WSI
-    ├── 02_super_resolution_corpir.ipynb     # 4× super-resolution (CorPiR) and bicubic baseline
-    ├── embedding_extraction/
+    ├── 01_super_resolution_corpir.ipynb  # 4x super-resolution (CorPiR) on selected patches
+    ├── embedding_extraction/             # End-to-end tissue masking, patching & embedding extraction
     │   ├── uni2h_embedding_extraction.ipynb
     │   ├── phikon_v2_embedding_extraction.ipynb
     │   └── chief_embedding_extraction.ipynb
-    ├── 03_evaluation_and_svm.ipynb          # Cosine similarity, SWD, Moran's I, SVM, discriminative geometry
-    └── 04_thesis_plots.ipynb                # Clean generation of final thesis and README figures
+    ├── 02_evaluation_and_svm.ipynb       # Cosine similarity, SWD, Moran's I, SVM & bootstrap
+    └── 03_thesis_plots.ipynb             # Clean generation of final thesis figures
 ```
 ---
 
