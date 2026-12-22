@@ -1,0 +1,36 @@
+# Core deep learning & foundation model hubs
+torch
+torchvision
+timm
+transformers
+huggingface_hub
+
+# Whole-Slide Imaging & image processing
+openslide-python
+openslide-bin
+pillow
+opencv-python
+scikit-image
+h5py
+
+# Scientific computing & data handling
+numpy
+pandas
+scipy
+requests
+
+# Machine learning, optimal transport & dimensionality reduction
+scikit-learn
+joblib
+POT>=0.9.7,<0.10
+umap-learn
+
+# Spatial autocorrelation (Moran's I / LISA)
+libpysal
+esda
+
+# Visualization & utilities
+matplotlib
+seaborn
+graphviz
+tqdm
