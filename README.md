@@ -83,7 +83,7 @@ If you find this work useful, please cite the thesis:
 
 ```bibtex
 @mastersthesis{histopath_fm_superres_2026,
-  title  = {Information Preservation and Recovery Across Spatial Resolutions in Pathology Foundation Models},
+  title  = {Information Preservation and Recovery Across Spatial Resolutions in Whole-Slide Histopathology Using Foundation Models and Super-Resolution},
   author = {Marco Masoch},
   school = {University of Padua},
   year   = {2026},
