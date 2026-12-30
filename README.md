@@ -57,37 +57,36 @@ histopathology-fm-superres/
 
 The notebooks are designed to run on **Google Colab** (with GPU acceleration). Since each Colab session is isolated, dependencies are managed via lightweight requirements files:
 
-    git clone https://github.com/marcomasoch/histopathology-fm-superres.git
-    cd histopathology-fm-superres
-    pip install -r requirements.txt
+```bash
+git clone https://github.com/marcomasoch/histopathology-fm-superres.git
+cd histopathology-fm-superres
+pip install -r requirements.txt
+```
 
 > **Note:** `CHIEF/CTransPath` requires `timm==0.5.4` and `openslide` system binaries (`apt-get install -y openslide-tools`). Use `requirements_chief.txt` (or a separate conda/virtual environment) when running `chief_embedding_extraction.ipynb` to avoid version conflicts with UNI2-h and Phikon-v2.
-
----
 
 ## Usage
 
 Run the notebooks sequentially to reproduce the full benchmark:
 
-1. **`01_patch_extraction_and_qc.ipynb`** *(optional)* — Extracts spatially aligned HR/LR patch pairs from the TCGA-OV WSI and runs basic quality control.
-2. **`02_super_resolution_corpir.ipynb`** — Generates 4× reconstructed patches using **CorPiR** and bicubic interpolation.
-3. **`embedding_extraction/`** — Extracts HR, LR, bicubic, and SR embeddings for each foundation model independently:
+1. **`01_super_resolution_corpir.ipynb`** — Generates 4× reconstructed patches using **CorPiR** and bicubic interpolation.
+2. **`embedding_extraction/`** — Performs end-to-end tissue masking, coordinate matching, and extracts HR, LR, bicubic, and SR embeddings for each foundation model independently:
    * `uni2h_embedding_extraction.ipynb`
    * `phikon_v2_embedding_extraction.ipynb`
    * `chief_embedding_extraction.ipynb`
-4. **`03_evaluation_and_svm.ipynb`** — Computes cross-resolution metrics (cosine similarity, SWD, Moran's *I*), trains/evaluates the linear SVM classifiers, and performs the discriminative geometry analysis.
-5. **`04_thesis_plots.ipynb`** — Generates and exports the final figures saved in `assets/`.
-
----
+3. **`02_evaluation_and_svm.ipynb`** — Computes cross-resolution metrics (cosine similarity, SWD, Moran's *I*), trains/evaluates the linear SVM classifiers, and performs the discriminative geometry analysis.
+4. **`03_thesis_plots.ipynb`** — Generates and exports the final figures saved in `assets/`.
 
 ## Citation
 
 If you find this work useful, please cite the thesis:
 
-    @mastersthesis{histopath_fm_superres_2026,
-      title  = {Information Preservation and Recovery Across Spatial Resolutions in Whole-Slide Histopathology Using Foundation Models and Super-Resolution},
-      author = {Marco Masoch},
-      school = {University of Padua},
-      year   = {2026},
-      note   = {Master's Thesis in Quantitative and Computational Biosciences}
-    }
+```bibtex
+@mastersthesis{histopath_fm_superres_2026,
+  title  = {Information Preservation and Recovery Across Spatial Resolutions in Pathology Foundation Models},
+  author = {Marco Masoch},
+  school = {University of Padua},
+  year   = {2026},
+  note   = {Master's Thesis in Quantitative and Computational Biosciences}
+}
+```
