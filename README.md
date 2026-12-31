@@ -29,7 +29,7 @@ Whole-Slide Images (WSIs) captured at lower magnifications reduce storage and co
   * **CHIEF/CTransPath:** HR `99.34%` → LR `96.71%` → Bicubic `98.03%` → SR `91.45%` (*p* = 0.0215 vs LR).
   * *Why?* Discriminative geometry analysis revealed that in UNI2-h and CHIEF/CTransPath, CorPiR recovered almost exclusively components **orthogonal** to the SVM decision boundary (>97% of patches), whereas in Phikon-v2 it recovered the **parallel** component (65.79% of patches) that directly drives tumor vs. stroma classification.
 
-*(See `assets/` and the final evaluation notebook for full plots and statistical comparisons.)*
+*(See `results/figures/` and the final evaluation notebook for full plots and statistical comparisons.)*
 
 ---
 
@@ -38,18 +38,23 @@ Whole-Slide Images (WSIs) captured at lower magnifications reduce storage and co
 ```text
 histopathology-fm-superres/
 ├── README.md
-├── requirements.txt                      # Common dependencies (UNI2-h, Phikon-v2, CorPiR, eval)
-├── requirements_chief.txt                # Isolated dependencies for CHIEF/CTransPath
-├── assets/                               # Final thesis figures and diagrams
-│   └── benchmark_overview.png
-└── notebooks/
-    ├── 01_super_resolution_corpir.ipynb  # 4x super-resolution (CorPiR) on selected patches
-    ├── embedding_extraction/             # End-to-end tissue masking, patching & embedding extraction
-    │   ├── uni2h_embedding_extraction.ipynb
-    │   ├── phikon_v2_embedding_extraction.ipynb
-    │   └── chief_embedding_extraction.ipynb
-    ├── 02_evaluation_and_svm.ipynb       # Cosine similarity, SWD, Moran's I, SVM & bootstrap
-    └── 03_thesis_plots.ipynb             # Clean generation of final thesis figures
+├── requirements.txt
+├── .gitignore
+│
+├── notebooks/
+│   ├── 00_patch_selection.ipynb            # Tissue masking, HR/LR grid, cKDTree matching (14,179 pairs) & 300-patch subset
+│   ├── 01_super_resolution_corpir.ipynb    # CorPiR x4 diffusion super-resolution on the 300 matched LR patches
+│   ├── 02_extract_embeddings_uni2h.ipynb   # UNI2-h (1536-dim): HR, LR, Bicubic, SR feature extraction
+│   ├── 02_extract_embeddings_chief.ipynb   # CHIEF/CTransPath (768-dim): HR, LR, Bicubic, SR feature extraction
+│   └── 02_extract_embeddings_phikon.ipynb  # Phikon-v2 (1024-dim): HR, LR, Bicubic, SR feature extraction
+│
+├── data/                                   # Tracked metadata only (raw .svs & weights ignored via .gitignore)
+│   └── patch_selection/
+│       ├── matched_coords.csv              # 14,179 matched HR–LR coordinate pairs
+│       └── sr_selection_300.csv            # 300-patch subset (seed=42)
+│
+└── results/                                # Optional: exported figures & summary CSVs for the README
+    └── figures/
 ```
 ---
 
@@ -63,20 +68,19 @@ cd histopathology-fm-superres
 pip install -r requirements.txt
 ```
 
-> **Note:** `CHIEF/CTransPath` requires `timm==0.5.4` and `openslide` system binaries (`apt-get install -y openslide-tools`). Use `requirements_chief.txt` (or a separate conda/virtual environment) when running `chief_embedding_extraction.ipynb` to avoid version conflicts with UNI2-h and Phikon-v2.
+> **Note:** `CHIEF/CTransPath` requires `timm==0.5.4` and `openslide` system binaries (`apt-get install -y openslide-tools`). Install `timm==0.5.4` in a separate session/environment when running `02_extract_embeddings_chief.ipynb` to avoid version conflicts with UNI2-h and Phikon-v2.
 
 ## Usage
 
 Run the notebooks sequentially to reproduce the full benchmark:
 
-1. **`01_super_resolution_corpir.ipynb`** — Generates 4× reconstructed patches using **CorPiR** and bicubic interpolation.
-2. **`embedding_extraction/`** — Performs end-to-end tissue masking, coordinate matching, and extracts HR, LR, bicubic, and SR embeddings for each foundation model independently:
-   * `uni2h_embedding_extraction.ipynb`
-   * `phikon_v2_embedding_extraction.ipynb`
-   * `chief_embedding_extraction.ipynb`
-3. **`02_evaluation_and_svm.ipynb`** — Computes cross-resolution metrics (cosine similarity, SWD, Moran's *I*), trains/evaluates the linear SVM classifiers, and performs the discriminative geometry analysis.
-4. **`03_thesis_plots.ipynb`** — Generates and exports the final figures saved in `assets/`.
-
+1. **`notebooks/00_patch_selection.ipynb`** — Performs Level-3 tissue masking, builds candidate HR (Level 0) and LR (Level 1) grids, spatially matches 14,179 pairs via `cKDTree`, and samples the reproducible 300-patch subset (`seed=42`).
+2. **`notebooks/01_super_resolution_corpir.ipynb`** — Generates 4× reconstructed patches (128×128) on the 300 matched LR patches using pretrained **CorPiR**.
+3. **Embedding Extraction (`notebooks/`)** — Extracts HR, LR, bicubic-upscaled, and CorPiR SR embeddings for each foundation model independently:
+   * `02_extract_embeddings_uni2h.ipynb` (1536-dim)
+   * `02_extract_embeddings_chief.ipynb` (768-dim)
+   * `02_extract_embeddings_phikon.ipynb` (1024-dim)
+4. **Evaluation & Plotting *(coming soon)*** — Cross-resolution metrics (cosine similarity, SWD, Moran's *I*), HR-trained linear SVM evaluation on HoVer-Net proxy labels, discriminative geometry analysis, and final figures exported to `results/figures/`.
 ## Citation
 
 If you find this work useful, please cite the thesis:
