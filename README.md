@@ -1,4 +1,4 @@
-# Histopathology Foundation Models & Super-Resolution Benchmark
+# Information Preservation and Recovery Across Spatial Resolutions in Whole-Slide Histopathology Using Foundation Models and Super-Resolution
 
 Benchmarking state-of-the-art histopathology foundation models (**UNI2-h**, **Phikon-v2**, and **CHIEF**) alongside super-resolution (**CorPiR**) on multi-resolution Whole-Slide Images (WSIs) to evaluate cross-resolution classification of tumor and stromal regions.
 
