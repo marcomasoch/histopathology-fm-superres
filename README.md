@@ -44,9 +44,10 @@ histopathology-fm-superres/
 ├── notebooks/
 │   ├── 00_patch_selection.ipynb            # Tissue masking, HR/LR grid, cKDTree matching (14,179 pairs) & 300-patch subset
 │   ├── 01_super_resolution_corpir.ipynb    # CorPiR x4 diffusion super-resolution on the 300 matched LR patches
-│   ├── 02_extract_embeddings_uni2h.ipynb   # UNI2-h (1536-dim): HR, LR, Bicubic, SR feature extraction
-│   ├── 02_extract_embeddings_chief.ipynb   # CHIEF/CTransPath (768-dim): HR, LR, Bicubic, SR feature extraction
-│   └── 02_extract_embeddings_phikon.ipynb  # Phikon-v2 (1024-dim): HR, LR, Bicubic, SR feature extraction
+│   └── embedding_extraction/
+│       ├── 02_extract_embeddings_uni2h.ipynb   # UNI2-h (1536-dim): HR, LR, Bicubic, SR feature extraction
+│       ├── 02_extract_embeddings_chief.ipynb   # CHIEF/CTransPath (768-dim): HR, LR, Bicubic, SR feature extraction
+│       └── 02_extract_embeddings_phikon.ipynb  # Phikon-v2 (1024-dim): HR, LR, Bicubic, SR feature extraction
 │
 ├── data/                                   # Tracked metadata only (raw .svs & weights ignored via .gitignore)
 │   └── patch_selection/
