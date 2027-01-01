@@ -26,7 +26,7 @@ Whole-Slide Images (WSIs) captured at lower magnifications reduce storage and co
   * **Phikon-v2:** HR `98.68%` → LR `71.05%` → Bicubic `78.29%` → SR `89.47%` (`+18.42 pp` vs LR, *p* < 0.001).
   * **UNI2-h:** HR `100.00%` → LR `82.89%` → Bicubic `81.58%` → SR `81.58%` (no benefit from SR).
   * **CHIEF/CTransPath:** HR `99.34%` → LR `96.71%` → Bicubic `98.03%` → SR `91.45%` (*p* = 0.0215 vs LR).
-  * *Why?* Discriminative geometry analysis revealed that in UNI2-h and CHIEF/CTransPath, CorPiR recovered almost exclusively components **orthogonal** to the SVM decision boundary (>97% of patches), whereas in Phikon-v2 it recovered the **parallel** component (65.79% of patches) that directly drives tumor vs. stroma classification.
+  * *Why?* Discriminative geometry analysis revealed that in UNI2-h and CHIEF/CTransPath, CorPiR recovered almost exclusively components **orthogonal** to the SVM decision boundary (98% of patches), whereas in Phikon-v2 it recovered the **parallel** component (64.5% of patches) that directly drives tumor vs. stroma classification.
 
 *(See `results/figures/` and the final evaluation notebook for full plots and statistical comparisons.)*
 
@@ -50,7 +50,7 @@ histopathology-fm-superres/
 │   └── information_preservation_and_recovery/
 │       ├── 03_information_preservation.ipynb   # HR vs LR 14,179 patches embeddings
 │       └── 03_information_recovery.ipynb       # HR vs LR vs CorPiR SR vs Bicubic 300 patches embeddings
-│   ├── 04_biological_classification.ipynb  # SVMs Training and Testing using HoVerNet labels and biological classification evaluation
+│   ├── 04_biological_classification.ipynb  # Linear SVMs, HoVer-Net labels, McNemar, bootstrap & geometry
 │
 ├── data/                                   # Tracked metadata only (raw .svs & weights ignored via .gitignore)
 │   └── patch_selection/
@@ -80,17 +80,21 @@ Run the notebooks sequentially to reproduce the full benchmark:
 
 1. **`notebooks/00_patch_selection.ipynb`** — Performs Level-3 tissue masking, builds candidate HR (Level 0) and LR (Level 1) grids, spatially matches 14,179 pairs via `cKDTree`, and samples the reproducible 300-patch subset (`seed=42`).
 2. **`notebooks/01_super_resolution_corpir.ipynb`** — Generates 4× reconstructed patches (128×128) on the 300 matched LR patches using pretrained **CorPiR**.
-3. **Embedding Extraction (`notebooks/`)** — Extracts HR, LR, bicubic-upscaled, and CorPiR SR embeddings for each foundation model independently:
+3. **notebooks/embedding_extraction** — Extracts HR, LR, bicubic-upscaled, and CorPiR SR embeddings for each foundation model independently:
    * `02_extract_embeddings_uni2h.ipynb` (1536-dim)
    * `02_extract_embeddings_chief.ipynb` (768-dim)
    * `02_extract_embeddings_phikon.ipynb` (1024-dim)
-4. **Evaluation & Plotting *(coming soon)*** — Cross-resolution metrics (cosine similarity, SWD, Moran's *I*), HR-trained linear SVM evaluation on HoVer-Net proxy labels, discriminative geometry analysis, and final figures exported to `results/figures/`.
+4. **notebooks/information_preservation_and_recovery** — Cross-resolution metrics (cosine similarity, SWD, Moran's *I*, PCA).
+   * `03_information_preservation.ipynb`
+   * `03_information_recovery.ipynb`
+6. **`notebooks/04_biological_classification.ipynb`** — HR-trained linear SVM training and testing using HoVer-Net proxy labels, discriminative geometry analysis, and final figures exported to `results/figures/`.
+   
 ## Citation
 
 If you find this work useful, please cite the thesis:
 
 ```bibtex
-@mastersthesis{histopath_fm_superres_2026,
+@mastersthesis{histopathology_fm_superres,
   title  = {Information Preservation and Recovery Across Spatial Resolutions in Whole-Slide Histopathology Using Foundation Models and Super-Resolution},
   author = {Marco Masoch},
   school = {University of Padua},
