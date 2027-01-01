@@ -51,6 +51,7 @@ histopathology-fm-superres/
 │   └── information_preservation_and_recovery/
 │       ├── 03_information_preservation.ipynb   # HR vs LR 14,179 patches embeddings
 │       └── 03_information_recovery.ipynb       # HR vs LR vs CorPiR SR vs Bicubic 300 patches embeddings
+│   ├── 04_biological_classification.ipynb  # SVMs Training and Testing using HoVerNet labels and biological classification evaluation
 │
 ├── data/                                   # Tracked metadata only (raw .svs & weights ignored via .gitignore)
 │   └── patch_selection/
