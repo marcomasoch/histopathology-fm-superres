@@ -4,8 +4,7 @@ Benchmarking state-of-the-art histopathology foundation models (**UNI2-h**, **Ph
 
 *Master's Thesis Project — Quantitative and Computational Biosciences, University of Padua (2026)*
 
-![Benchmark Overview](assets/benchmark_overview.png)
-> *Placeholder*
+![Benchmark Overview](results/figures/Figure_2_1_Experimental_Workflow.png)
 
 ---
 
